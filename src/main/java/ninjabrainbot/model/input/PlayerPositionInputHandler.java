@@ -5,7 +5,6 @@ import ninjabrainbot.event.IDisposable;
 import ninjabrainbot.io.preferences.NinjabrainBotPreferences;
 import ninjabrainbot.model.actions.IAction;
 import ninjabrainbot.model.actions.IActionExecutor;
-import ninjabrainbot.model.actions.alladvancements.TryAddAllAdvancementsStructureAction;
 import ninjabrainbot.model.actions.boat.ReduceBoatAngleMod360Action;
 import ninjabrainbot.model.actions.boat.SetBoatAngleAction;
 import ninjabrainbot.model.actions.common.SetPlayerPositionAction;
@@ -44,7 +43,6 @@ public class PlayerPositionInputHandler implements IDisposable {
 		IAction setPlayerPositionAction = new SetPlayerPositionAction(dataState, detailedPlayerPosition);
 		IAction actionForNewThrow = getActionForInputtedPlayerPosition(detailedPlayerPosition);
 		if (actionForNewThrow == null) {
-			actionExecutor.executeImmediately(setPlayerPositionAction);
 			return;
 		}
 		actionExecutor.executeImmediately(setPlayerPositionAction, actionForNewThrow);
@@ -59,9 +57,6 @@ public class PlayerPositionInputHandler implements IDisposable {
 
 		if (preferences.usePreciseAngle.get() && dataState.boatDataState().reducingModulo360().get())
 			return new ReduceBoatAngleMod360Action(dataState.boatDataState(), playerPosition.horizontalAngle(), preferences.sensitivityAutomatic.get());
-
-		if (dataState.allAdvancementsDataState().allAdvancementsModeEnabled().get())
-			return new TryAddAllAdvancementsStructureAction(dataState, playerPosition, preferences);
 
 		if (!playerPosition.isInOverworld())
 			return null;
@@ -80,7 +75,6 @@ public class PlayerPositionInputHandler implements IDisposable {
 		IAction setPlayerPositionAction = new SetPlayerPositionAction(dataState, playerPosition);
 		IAction actionForNewThrow = getActionForInputtedLimitedPlayerPosition(playerPosition);
 		if (actionForNewThrow == null) {
-			actionExecutor.executeImmediately(setPlayerPositionAction);
 			return;
 		}
 		actionExecutor.executeImmediately(setPlayerPositionAction, actionForNewThrow);

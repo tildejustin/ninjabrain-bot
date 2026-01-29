@@ -3,7 +3,6 @@ package ninjabrainbot.io.preferences;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
 import com.sun.jna.Platform;
 import ninjabrainbot.io.KeyConverter;
-import ninjabrainbot.io.preferences.enums.AllAdvancementsToggleType;
 import ninjabrainbot.io.preferences.enums.AngleAdjustmentDisplayType;
 import ninjabrainbot.io.preferences.enums.AngleAdjustmentType;
 import ninjabrainbot.io.preferences.enums.DefaultBoatType;
@@ -66,7 +65,6 @@ public class NinjabrainBotPreferences {
 	public final BooleanPreference informationMismeasureEnabled;
 	public final BooleanPreference informationDirectionHelpEnabled;
 	public final BooleanPreference informationCombinedCertaintyEnabled;
-	public final BooleanPreference informationPortalLinkingEnabled;
 	public final StringPreference customThemesString;
 	public final StringPreference customThemesNames;
 	public final StringPreference language;
@@ -74,7 +72,6 @@ public class NinjabrainBotPreferences {
 	public final MultipleChoicePreference<StrongholdDisplayType> strongholdDisplayType;
 	public final MultipleChoicePreference<MainViewType> view;
 	public final MultipleChoicePreference<McVersion> mcVersion;
-	public final MultipleChoicePreference<AllAdvancementsToggleType> allAdvancementsToggleType;
 	public final MultipleChoicePreference<DefaultBoatType> defaultBoatType;
 	public final MultipleChoicePreference<AngleAdjustmentType> angleAdjustmentType;
 	public final MultipleChoicePreference<AngleAdjustmentDisplayType> angleAdjustmentDisplayType;
@@ -135,7 +132,6 @@ public class NinjabrainBotPreferences {
 		informationMismeasureEnabled = new BooleanPreference("mismeasure_warning_enabled", false, source);
 		informationDirectionHelpEnabled = new BooleanPreference("direction_help_enabled", false, source);
 		informationCombinedCertaintyEnabled = new BooleanPreference("combined_offset_information_enabled", true, source);
-		informationPortalLinkingEnabled = new BooleanPreference("portal_linking_warning_enabled", true, source);
 		// String
 		customThemesString = new StringPreference("custom_themes", "", source);
 		customThemesNames = new StringPreference("custom_themes_names", "", source);
@@ -146,7 +142,6 @@ public class NinjabrainBotPreferences {
 				new StrongholdDisplayType[] { StrongholdDisplayType.FOURFOUR, StrongholdDisplayType.EIGHTEIGHT, StrongholdDisplayType.CHUNK }, source);
 		view = new MultipleChoicePreference<>("view", MainViewType.BASIC, new int[] { 0, 1 }, new MainViewType[] { MainViewType.BASIC, MainViewType.DETAILED }, source);
 		mcVersion = new MultipleChoicePreference<>("mc_version", McVersion.PRE_119, new int[] { 0, 1 }, new McVersion[] { McVersion.PRE_119, McVersion.POST_119 }, source);
-		allAdvancementsToggleType = new MultipleChoicePreference<>("aa_toggle_type", AllAdvancementsToggleType.Automatic, new int[] { 0, 1 }, new AllAdvancementsToggleType[] { AllAdvancementsToggleType.Automatic, AllAdvancementsToggleType.Hotkey }, source);
 		defaultBoatType = new MultipleChoicePreference<>("default_boat_type", DefaultBoatType.GRAY, new int[] { 0, 1, 2 },
 				new DefaultBoatType[] { DefaultBoatType.GRAY, DefaultBoatType.BLUE, DefaultBoatType.GREEN }, source);
 		angleAdjustmentType = new MultipleChoicePreference<>("angle_adjustment_type", AngleAdjustmentType.SUBPIXEL, new int[] { 0, 1, 2 },

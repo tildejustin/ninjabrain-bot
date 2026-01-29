@@ -8,8 +8,6 @@ import ninjabrainbot.model.datastate.calculator.Calculator;
 import ninjabrainbot.model.datastate.calculator.ICalculatorResult;
 import ninjabrainbot.model.datastate.common.DetachedDomainModel;
 import ninjabrainbot.model.datastate.common.IOverworldPosition;
-import ninjabrainbot.model.datastate.divine.DivineContext;
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrow;
 import ninjabrainbot.model.datastate.stronghold.Chunk;
 import ninjabrainbot.model.datastate.stronghold.Ring;
@@ -26,14 +24,12 @@ public class OneEyeAccuracySimulation {
 	private static final double std = 0.005;
 
 	private static Calculator calculator;
-	private static IDivineContext divineContext;
 	private static final Random random = new Random();
 	private static final Ring ring = Ring.get(0);
 
 	public static void main(String[] args) {
 		Logger.enabled = false;
 		calculator = new Calculator(new CalculatorSettings(true, McVersion.PRE_119), new StandardDeviationSettings(std, std, std, std));
-		divineContext = new DivineContext(new DetachedDomainModel());
 
 		for (int r = 0; r < 3000; r += 100) {
 			int successes = 0;
@@ -62,7 +58,7 @@ public class OneEyeAccuracySimulation {
 	private static ICalculatorResult calculateOneEye(IEnderEyeThrow eyeThrow) {
 		IListComponent<IEnderEyeThrow> throwSet = new ListComponent<>("throw_list", new DetachedDomainModel(), 10);
 		throwSet.add(eyeThrow);
-		return calculator.triangulate(throwSet, new ObservableField<>(eyeThrow.getPlayerPosition()), divineContext);
+		return calculator.triangulate(throwSet, new ObservableField<>(eyeThrow.getPlayerPosition()));
 	}
 
 	private static Chunk[] sampleThreeStrongholdsFirstRing() {

@@ -4,8 +4,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import ninjabrainbot.model.datastate.common.DetachedDomainModel;
-import ninjabrainbot.model.datastate.divine.DivineContext;
-import ninjabrainbot.model.datastate.divine.Fossil;
 import ninjabrainbot.model.datastate.statistics.IPrior;
 import ninjabrainbot.model.datastate.statistics.Prior;
 import ninjabrainbot.model.datastate.stronghold.Chunk;
@@ -21,18 +19,11 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 class PriorTests {
 
-	DivineContext divineContext;
-
-	@BeforeEach
-	void setup() {
-		divineContext = new DivineContext(new DetachedDomainModel());
-	}
-
 	@ParameterizedTest
 	@ValueSource(ints = { 0, 1 })
 	void probabilitySumsToNumberOfStrongholds(int ringNumber) {
 		Ring ring = Ring.get(ringNumber);
-		IPrior prior = new Prior(0, 0, (int) Math.ceil(ring.outerRadiusPostSnapping), divineContext);
+		IPrior prior = new Prior(0, 0, (int) Math.ceil(ring.outerRadiusPostSnapping));
 
 		int totalStrongholds = 0;
 		for (Ring iteratingRing : new RingIterator()) {
@@ -52,26 +43,9 @@ class PriorTests {
 	}
 
 	@ParameterizedTest
-	@ValueSource(ints = { 0, 2, 6, 13, 15 })
-	void probabilitySumsToNumberOfStrongholds_withFossilDivine(int fossil) {
-		Ring ring = Ring.get(0);
-		divineContext.fossil.set(new Fossil(fossil));
-		IPrior prior = new Prior(0, 0, (int) Math.ceil(ring.outerRadiusPostSnapping), divineContext);
-
-		double totalProbability = 0;
-		for (Chunk chunk : prior.getChunks()) {
-			if (chunk.chunkDistanceSquared(new Chunk(0, 0)) > ring.outerRadiusPostSnapping * ring.outerRadiusPostSnapping)
-				continue;
-			totalProbability += chunk.weight;
-		}
-
-		assertEquals(totalProbability, ring.numStrongholds, 3e-3);
-	}
-
-	@ParameterizedTest
 	@CsvSource({ "128, 0, 3", "100, -100, 10", "-50, 111, 6" })
 	void getChunks_returnsCorrectChunkCoords(int x, int z, int radius) {
-		IPrior prior = new Prior(x, z, radius, divineContext);
+		IPrior prior = new Prior(x, z, radius);
 
 		Set<Chunk> chunks = new HashSet<>();
 
@@ -90,8 +64,8 @@ class PriorTests {
 	@ParameterizedTest
 	@CsvSource({ "128, 0, 3", "100, -100, 10", "-50, 111, 6", "-150, -10, 20" })
 	void probabilityAtGivenCoordsIsIndependentOfRadiusOfPrior(int x, int z, int radius) {
-		IPrior prior0 = new Prior(x, z, 0, divineContext);
-		IPrior prior = new Prior(x, z, radius, divineContext);
+		IPrior prior0 = new Prior(x, z, 0);
+		IPrior prior = new Prior(x, z, radius);
 
 		Chunk chunk = null;
 		for (Chunk c : prior.getChunks()) {

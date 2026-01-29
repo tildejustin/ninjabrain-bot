@@ -5,9 +5,7 @@ import ninjabrainbot.event.IDisposable;
 import ninjabrainbot.io.mcinstance.IActiveInstanceProvider;
 import ninjabrainbot.io.mcinstance.IMinecraftWorldFile;
 import ninjabrainbot.io.preferences.NinjabrainBotPreferences;
-import ninjabrainbot.io.preferences.enums.AllAdvancementsToggleType;
 import ninjabrainbot.model.actions.IActionExecutor;
-import ninjabrainbot.model.actions.alladvancements.SetHasEnteredEndAction;
 import ninjabrainbot.model.actions.common.ResetAction;
 import ninjabrainbot.model.datastate.IDataState;
 import ninjabrainbot.model.domainmodel.IDomainModel;
@@ -36,7 +34,6 @@ public class ActiveInstanceInputHandler implements IDisposable {
 		lastActiveMinecraftWorldFile = activeInstanceProvider.activeMinecraftWorld().get();
 
 		disposeHandler.add(activeInstanceProvider.activeMinecraftWorld().subscribe(this::onActiveMinecraftWorldChanged));
-		disposeHandler.add(activeInstanceProvider.whenActiveMinecraftWorldModified().subscribe(this::updateHasEnteredEndState));
 	}
 
 	private void onActiveMinecraftWorldChanged(IMinecraftWorldFile newWorldFile) {
@@ -58,20 +55,7 @@ public class ActiveInstanceInputHandler implements IDisposable {
 		if (lastActiveMinecraftWorldFile == null)
 			return false;
 
-		// Auto reset should be disabled when AA is enabled since alt-tabbing is frequent and the user can accidentally reset.
-		if (dataState.allAdvancementsDataState().allAdvancementsModeEnabled().get())
-			return false;
-
 		return true;
-	}
-
-	private void updateHasEnteredEndState() {
-		if (preferences.allAdvancementsToggleType.get() == AllAdvancementsToggleType.Automatic) {
-			IMinecraftWorldFile worldFile = activeInstanceProvider.activeMinecraftWorld().get();
-			if (worldFile != null && worldFile.hasEnteredEnd())
-				// Do not set to false if hasEnteredEnd() == false, it should not be possible for automatic detection to go from hasEnteredEnd = true to hasEnteredEnd = false.
-				actionExecutor.executeImmediately(new SetHasEnteredEndAction(dataState.allAdvancementsDataState(), true));
-		}
 	}
 
 	@Override

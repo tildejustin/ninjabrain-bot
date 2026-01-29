@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Set;
 
 import ninjabrainbot.model.datastate.common.DetachedDomainModel;
-import ninjabrainbot.model.datastate.divine.DivineContext;
 import ninjabrainbot.model.datastate.statistics.ApproximatedPrior;
 import ninjabrainbot.model.datastate.statistics.IPrior;
 import ninjabrainbot.model.datastate.statistics.Prior;
@@ -24,18 +23,11 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 class ApproximatedPriorTests {
 
-	DivineContext divineContext;
-
-	@BeforeEach
-	void setup() {
-		divineContext = new DivineContext(new DetachedDomainModel());
-	}
-
 	@ParameterizedTest
 	@ValueSource(ints = { 0, 1, 2, 3 })
 	void probabilitySumsToNumberOfStringholds(int ringNumber) {
 		Ring ring = Ring.get(ringNumber);
-		IPrior prior = new ApproximatedPrior(0, 0, (int) Math.ceil(ring.outerRadiusPostSnapping), divineContext);
+		IPrior prior = new ApproximatedPrior(0, 0, (int) Math.ceil(ring.outerRadiusPostSnapping));
 
 		int totalStrongholds = 0;
 		for (Ring iteratingRing : new RingIterator()) {
@@ -74,7 +66,7 @@ class ApproximatedPriorTests {
 	@ParameterizedTest
 	@CsvSource({ "128, 0, 3", "100, -100, 10", "-50, 111, 6" })
 	void getChunks_returnsCorrectChunkCoords(int x, int z, int radius) {
-		IPrior prior = new ApproximatedPrior(x, z, radius, divineContext);
+		IPrior prior = new ApproximatedPrior(x, z, radius);
 
 		Set<Chunk> chunks = new HashSet<>();
 
@@ -94,8 +86,8 @@ class ApproximatedPriorTests {
 	@ParameterizedTest
 	@CsvSource({ "128, 0, 3", "100, -100, 10", "-50, 111, 6", "-150, -10, 20" })
 	void probabilityAtGivenCoordsIsIndependentOfRadiusOfPrior(int x, int z, int radius) {
-		IPrior prior0 = new ApproximatedPrior(x, z, 0, divineContext);
-		IPrior prior = new ApproximatedPrior(x, z, radius, divineContext);
+		IPrior prior0 = new ApproximatedPrior(x, z, 0);
+		IPrior prior = new ApproximatedPrior(x, z, radius);
 
 		Chunk chunk = null;
 		for (Chunk c : prior.getChunks()) {
@@ -113,8 +105,8 @@ class ApproximatedPriorTests {
 		Ring ring = Ring.get(0);
 		int radius = (int) Math.ceil(ring.outerRadiusPostSnapping);
 
-		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius, divineContext);
-		IPrior truePrior = new Prior(0, 0, radius, divineContext);
+		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius);
+		IPrior truePrior = new Prior(0, 0, radius);
 
 		Map<Chunk, Chunk> expectedChunks = new HashMap<>();
 		for (Chunk chunk : truePrior.getChunks()) {
@@ -135,8 +127,8 @@ class ApproximatedPriorTests {
 		double ringArea = Math.PI * (ring.outerRadiusPostSnapping * ring.outerRadiusPostSnapping - ring.innerRadiusPostSnapping * ring.innerRadiusPostSnapping);
 		double averageWeightInRing = ring.numStrongholds / ringArea;
 
-		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius, divineContext);
-		IPrior truePrior = new Prior(0, 0, radius, divineContext);
+		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius);
+		IPrior truePrior = new Prior(0, 0, radius);
 
 		Map<Chunk, Chunk> expectedChunks = new HashMap<>();
 		for (Chunk chunk : truePrior.getChunks()) {

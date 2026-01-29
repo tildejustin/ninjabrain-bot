@@ -16,7 +16,6 @@ import ninjabrainbot.io.mcinstance.MinecraftInstance;
 import ninjabrainbot.io.preferences.HotkeyPreference;
 import ninjabrainbot.io.preferences.NinjabrainBotPreferences;
 import ninjabrainbot.io.preferences.UnsavedPreferences;
-import ninjabrainbot.io.preferences.enums.AllAdvancementsToggleType;
 import ninjabrainbot.io.preferences.enums.AngleAdjustmentType;
 import ninjabrainbot.io.preferences.enums.MainViewType;
 import ninjabrainbot.io.preferences.enums.McVersion;
@@ -37,10 +36,8 @@ import ninjabrainbot.model.information.InformationMessageList;
 import ninjabrainbot.model.information.McVersionWarningProvider;
 import ninjabrainbot.model.information.MismeasureWarningProvider;
 import ninjabrainbot.model.information.NextThrowDirectionInformationProvider;
-import ninjabrainbot.model.information.PortalLinkingWarningProvider;
 import ninjabrainbot.model.input.ActiveInstanceInputHandler;
 import ninjabrainbot.model.input.ButtonInputHandler;
-import ninjabrainbot.model.input.F3ILocationInputHandler;
 import ninjabrainbot.model.input.HotkeyInputHandler;
 import ninjabrainbot.model.input.PlayerPositionInputHandler;
 import ninjabrainbot.util.Assert;
@@ -68,8 +65,6 @@ public class IntegrationTestBuilder {
 
 	private PlayerPositionInputHandler playerPositionInputHandler;
 	private PlayerPositionInputHandler fakePlayerPositionInputHandler;
-	private F3ILocationInputHandler f3iLocationInputHandler;
-	private F3ILocationInputHandler fakeF3ILocationInputHandler;
 	private HotkeyInputHandler hotkeyInputHandler;
 	private ButtonInputHandler buttonInputHandler;
 	private ActiveInstanceInputHandler activeInstanceInputHandler;
@@ -107,12 +102,6 @@ public class IntegrationTestBuilder {
 		return this;
 	}
 
-	public IntegrationTestBuilder withAllAdvancementsSettings() {
-		preferences.allAdvancements.set(true);
-		preferences.allAdvancementsToggleType.set(AllAdvancementsToggleType.Automatic);
-		return this;
-	}
-
 	public IntegrationTestBuilder withObsOverlaySettings() {
 		preferences.overlayHideDelay.set(10);
 		preferences.overlayAutoHide.set(true);
@@ -146,7 +135,6 @@ public class IntegrationTestBuilder {
 		if (clipboardReader == null) clipboardReader = new MockedClipboardReader();
 		if (coordinateInputSource == null) coordinateInputSource = new CoordinateInputSource(clipboardReader);
 		if (playerPositionInputHandler == null) playerPositionInputHandler = createPlayerPositionInputHandler();
-		if (f3iLocationInputHandler == null) f3iLocationInputHandler = new F3ILocationInputHandler(coordinateInputSource, dataState, actionExecutor, preferences);
 		clipboardReader.setClipboard(clipboardString);
 	}
 
@@ -161,11 +149,6 @@ public class IntegrationTestBuilder {
 
 	public void inputStandardDeviationToggle() {
 		triggerHotkey(preferences.hotkeyAltStd);
-	}
-
-	public void clickRemoveFossilButton() {
-		if (buttonInputHandler == null) buttonInputHandler = new ButtonInputHandler(domainModel, dataState, actionExecutor);
-		buttonInputHandler.onRemoveFossilButtonPressed();
 	}
 
 	public void triggerHotkey(HotkeyPreference hotkeyPreference) {
@@ -218,7 +201,6 @@ public class IntegrationTestBuilder {
 		InformationMessageList informationMessageList = new InformationMessageList();
 		informationMessageList.AddInformationMessageProvider(new McVersionWarningProvider(activeInstanceProvider, preferences));
 		informationMessageList.AddInformationMessageProvider(new MismeasureWarningProvider(dataState, environmentState, preferences));
-		informationMessageList.AddInformationMessageProvider(new PortalLinkingWarningProvider(dataState, preferences));
 		informationMessageList.AddInformationMessageProvider(new CombinedCertaintyInformationProvider(dataState, preferences));
 		informationMessageList.AddInformationMessageProvider(new NextThrowDirectionInformationProvider(dataState, environmentState, preferences));
 		return informationMessageList;
@@ -247,8 +229,6 @@ public class IntegrationTestBuilder {
 	public void inputF3I(F3IData f3IData) {
 		if (fakeCoordinateInputSource == null)
 			fakeCoordinateInputSource = new FakeCoordinateInputSource();
-		if (fakeF3ILocationInputHandler == null)
-			fakeF3ILocationInputHandler = new F3ILocationInputHandler(fakeCoordinateInputSource, dataState, actionExecutor, preferences);
 		fakeCoordinateInputSource.whenNewF3IInputted.notifySubscribers(f3IData);
 	}
 

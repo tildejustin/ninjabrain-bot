@@ -6,7 +6,6 @@ import ninjabrainbot.io.preferences.UnsavedPreferences;
 import ninjabrainbot.model.actions.ActionExecutor;
 import ninjabrainbot.model.datastate.DataState;
 import ninjabrainbot.model.datastate.IDataState;
-import ninjabrainbot.model.datastate.blind.BlindResult;
 import ninjabrainbot.model.datastate.common.IDetailedPlayerPosition;
 import ninjabrainbot.model.datastate.common.ResultType;
 import ninjabrainbot.model.datastate.endereye.EnderEyeThrowFactory;
@@ -14,7 +13,6 @@ import ninjabrainbot.model.datastate.endereye.F3IData;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrowFactory;
 import ninjabrainbot.model.domainmodel.DomainModel;
 import ninjabrainbot.model.environmentstate.EnvironmentState;
-import ninjabrainbot.model.input.F3ILocationInputHandler;
 import ninjabrainbot.model.input.PlayerPositionInputHandler;
 import ninjabrainbot.util.FakeCoordinateInputSource;
 import ninjabrainbot.util.TestUtils;
@@ -46,7 +44,6 @@ public class ResultTypeProviderTests {
 		FakeCoordinateInputSource coordinateInputSource = new FakeCoordinateInputSource();
 		IEnderEyeThrowFactory enderEyeThrowFactory = new EnderEyeThrowFactory(preferences, dataState.boatDataState());
 		new PlayerPositionInputHandler(coordinateInputSource, dataState, actionExecutor, preferences, enderEyeThrowFactory);
-		new F3ILocationInputHandler(coordinateInputSource, dataState, actionExecutor, preferences);
 
 		ObservableProperty<IDetailedPlayerPosition> playerPositionStream = coordinateInputSource.whenNewDetailedPlayerPositionInputted;
 		ObservableProperty<F3IData> f3iStream = coordinateInputSource.whenNewF3IInputted;
@@ -54,25 +51,13 @@ public class ResultTypeProviderTests {
 		assertEquals(dataState.resultType().get(), ResultType.NONE);
 
 		f3iStream.notifySubscribers(new F3IData(1, 0, 0));
-		assertEquals(dataState.resultType().get(), ResultType.DIVINE);
-		assertEquals(dataState.divineResult().get().fossil.x, 1);
 
 		playerPositionStream.notifySubscribers(TestUtils.createPlayerPositionInNether(213, 142, -45));
-		assertEquals(dataState.resultType().get(), ResultType.BLIND);
-		assertEquals(dataState.blindResult().get().evaluation(), BlindResult.EXCELLENT);
-		double highrollProbability = dataState.blindResult().get().highrollProbability;
-		assertTrue(highrollProbability > 0.4);
 
 		playerPositionStream.notifySubscribers(TestUtils.createPlayerPosition(2000, 1000, -45));
 		assertEquals(dataState.resultType().get(), ResultType.TRIANGULATION);
 		assertTrue(dataState.calculatorResult().get().success());
 		double distanceAfterFirstThrow = dataState.calculatorResult().get().getBestPrediction().getOverworldDistance();
-
-		playerPositionStream.notifySubscribers(TestUtils.createPlayerPositionLookDown(2100, 1100, -45));
-		assertEquals(dataState.resultType().get(), ResultType.TRIANGULATION);
-		assertTrue(dataState.calculatorResult().get().success());
-		double distanceAfterSecondThrow = dataState.calculatorResult().get().getBestPrediction().getOverworldDistance();
-		assertTrue(distanceAfterSecondThrow < distanceAfterFirstThrow);
 
 		playerPositionStream.notifySubscribers(TestUtils.createPlayerPosition(2000, 1000, 45));
 		assertEquals(dataState.resultType().get(), ResultType.FAILED);
@@ -81,21 +66,11 @@ public class ResultTypeProviderTests {
 		domainModel.undoUnderWriteLock();
 		assertEquals(dataState.resultType().get(), ResultType.TRIANGULATION);
 		assertTrue(dataState.calculatorResult().get().success());
-		assertEquals(dataState.calculatorResult().get().getBestPrediction().getOverworldDistance(), distanceAfterSecondThrow);
-
-		domainModel.undoUnderWriteLock();
-		assertEquals(dataState.resultType().get(), ResultType.TRIANGULATION);
-		assertTrue(dataState.calculatorResult().get().success());
 		assertEquals(dataState.calculatorResult().get().getBestPrediction().getOverworldDistance(), distanceAfterFirstThrow);
 
 		domainModel.undoUnderWriteLock();
-		assertEquals(dataState.resultType().get(), ResultType.BLIND);
-		assertEquals(dataState.blindResult().get().evaluation(), BlindResult.EXCELLENT);
-		assertEquals(dataState.blindResult().get().highrollProbability, highrollProbability);
 
 		domainModel.undoUnderWriteLock();
-		assertEquals(dataState.resultType().get(), ResultType.DIVINE);
-		assertEquals(dataState.divineResult().get().fossil.x, 1);
 
 		domainModel.undoUnderWriteLock();
 		assertEquals(dataState.resultType().get(), ResultType.NONE);

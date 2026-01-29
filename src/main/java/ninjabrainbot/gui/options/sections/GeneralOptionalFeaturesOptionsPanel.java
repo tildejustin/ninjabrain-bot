@@ -20,7 +20,6 @@ public class GeneralOptionalFeaturesOptionsPanel extends StackPanel {
 		add(new CheckboxPanel(styleManager, I18n.get("settings.show_angle_updates"), preferences.showAngleUpdates));
 		add(new TitledDivider(styleManager, "Information messages"));
 		add(new CheckboxPanel(styleManager, I18n.get("settings.information.enable_mismeasure_warning"), preferences.informationMismeasureEnabled));
-		add(new CheckboxPanel(styleManager, I18n.get("settings.information.enable_portal_linking_warning"), preferences.informationPortalLinkingEnabled));
 		add(new CheckboxPanel(styleManager, I18n.get("settings.information.enable_combined_certainty_information"), preferences.informationCombinedCertaintyEnabled));
 		add(new CheckboxPanel(styleManager, I18n.get("settings.information.enable_direction_help_information"), preferences.informationDirectionHelpEnabled));
 	}

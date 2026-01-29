@@ -1,12 +1,9 @@
 package ninjabrainbot.model.input;
 
 import ninjabrainbot.model.actions.IActionExecutor;
-import ninjabrainbot.model.actions.alladvancements.RemoveStructureAction;
 import ninjabrainbot.model.actions.common.ResetAction;
-import ninjabrainbot.model.actions.common.SetFossilAction;
 import ninjabrainbot.model.actions.endereye.RemoveEnderEyeThrowAction;
 import ninjabrainbot.model.datastate.IDataState;
-import ninjabrainbot.model.datastate.common.StructureInformation;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrow;
 import ninjabrainbot.model.domainmodel.IDomainModel;
 
@@ -38,18 +35,8 @@ public class ButtonInputHandler implements IButtonInputHandler {
 	}
 
 	@Override
-	public void onRemoveFossilButtonPressed() {
-		actionExecutor.executeImmediately(new SetFossilAction(dataState.getDivineContext(), null));
-	}
-
-	@Override
 	public void onRemoveThrowButtonPressed(IEnderEyeThrow throwToRemove) {
 		actionExecutor.executeImmediately(new RemoveEnderEyeThrowAction(dataState, throwToRemove));
-	}
-
-	@Override
-	public void onRemoveAllAdvancementsStructureButtonPressed(StructureInformation structureInformation) {
-		actionExecutor.executeImmediately(new RemoveStructureAction(dataState.allAdvancementsDataState(), structureInformation));
 	}
 
 }

@@ -30,7 +30,7 @@ public class BasicTriangulationPanel extends ThemedPanel implements IDisposable 
 	public final ThemedLabel mainTextLabel;
 	public final ColorMapLabel certaintyPanel;
 	public final ThemedLabel netherLabel;
-	public final ColorMapLabel currentAngleLabel;
+	public final ThemedLabel currentAngleLabel;
 
 	private ICalculatorResult currentResult;
 
@@ -47,7 +47,7 @@ public class BasicTriangulationPanel extends ThemedPanel implements IDisposable 
 		certaintyPanel = new ColorMapLabel(styleManager, true);
 		netherLabel = new ThemedLabel(styleManager, "");
 		netherLabel.setVisible(preferences.showNetherCoords.get());
-		currentAngleLabel = new ColorMapLabel(styleManager, true);
+		currentAngleLabel = new ThemedLabel(styleManager, "");
 		mainTextLabel.setAlignmentX(0);
 		netherLabel.setAlignmentX(0);
 		certaintyPanel.setAlignmentX(0);
@@ -82,13 +82,13 @@ public class BasicTriangulationPanel extends ThemedPanel implements IDisposable 
 				certaintyPanel.setText(I18n.get("you_probably_misread"));
 				certaintyPanel.setColoredText("", 0);
 				netherLabel.setText("");
-				currentAngleLabel.clear();
+				currentAngleLabel.setText("");
 			}
 		} else {
 			mainTextLabel.setText(I18n.get("waiting_f3c"));
 			certaintyPanel.clear();
 			netherLabel.setText("");
-			currentAngleLabel.clear();
+			currentAngleLabel.setText("");
 		}
 	}
 
@@ -98,7 +98,6 @@ public class BasicTriangulationPanel extends ThemedPanel implements IDisposable 
 		certaintyPanel.setColoredText(String.format(Locale.US, "%.1f%%", prediction.chunk.weight * 100.0), (float) prediction.chunk.weight);
 		netherLabel.setText("<html>" + I18n.get("nether_coordinates", getFormattedCoords(prediction.chunk.x * 2, prediction.chunk.z * 2), prediction.getNetherDistance()) + "</html>");
 		currentAngleLabel.setText(prediction.formatTravelAngle(true));
-		currentAngleLabel.setColoredText(prediction.formatTravelAngleDiff(), prediction.getTravelAngleDiffColor());
 	}
 
 	public void setAngleUpdatesEnabled(boolean b) {
@@ -110,7 +109,6 @@ public class BasicTriangulationPanel extends ThemedPanel implements IDisposable 
 	public void updateColors() {
 		super.updateColors();
 		certaintyPanel.updateColor();
-		currentAngleLabel.updateColor();
 	}
 
 	@Override

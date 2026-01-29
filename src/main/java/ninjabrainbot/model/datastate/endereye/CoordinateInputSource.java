@@ -10,13 +10,12 @@ import ninjabrainbot.model.datastate.common.IDetailedPlayerPosition;
 import ninjabrainbot.model.datastate.common.ILimitedPlayerPosition;
 import ninjabrainbot.model.datastate.common.IPlayerPositionInputSource;
 import ninjabrainbot.model.datastate.common.LimitedPlayerPosition;
-import ninjabrainbot.model.input.IF3ILocationInputSource;
 
 /**
  * Listens changes of the clipboard in the ClipboardProvider and parses any compatible clipboard strings
  * into player positions and fossils, exposed through the streams whenNewPlayerPositionInputted(), and whenNewFossilInputted().
  */
-public class CoordinateInputSource implements IPlayerPositionInputSource, IF3ILocationInputSource, IDisposable {
+public class CoordinateInputSource implements IPlayerPositionInputSource, IDisposable {
 
 	private final ObservableField<IDetailedPlayerPosition> whenNewDetailedPlayerPositionInputted;
 	private final ObservableField<ILimitedPlayerPosition> whenNewLimitedPlayerPositionInputted;
@@ -60,10 +59,6 @@ public class CoordinateInputSource implements IPlayerPositionInputSource, IF3ILo
 
 	public ISubscribable<ILimitedPlayerPosition> whenNewLimitedPlayerPositionInputted() {
 		return whenNewLimitedPlayerPositionInputted;
-	}
-
-	public ISubscribable<F3IData> whenNewF3ILocationInputted() {
-		return whenNewF3ILocationInputted;
 	}
 
 	@Override

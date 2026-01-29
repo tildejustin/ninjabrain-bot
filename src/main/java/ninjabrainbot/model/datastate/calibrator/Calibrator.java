@@ -21,8 +21,6 @@ import ninjabrainbot.model.datastate.common.DetachedDomainModel;
 import ninjabrainbot.model.datastate.common.IDetailedPlayerPosition;
 import ninjabrainbot.model.datastate.common.ILimitedPlayerPosition;
 import ninjabrainbot.model.datastate.common.IPlayerPositionInputSource;
-import ninjabrainbot.model.datastate.divine.DivineContext;
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrow;
 import ninjabrainbot.model.datastate.endereye.ManualEnderEyeThrow;
 import ninjabrainbot.model.datastate.endereye.NormalEnderEyeThrow;
@@ -49,8 +47,6 @@ public class Calibrator implements IDisposable {
 	private Chunk stronghold;
 	private double lastX;
 	private double lastZ;
-
-	private final IDivineContext divineContext = new DivineContext(new DetachedDomainModel());
 
 	private final DisposeHandler disposeHandler = new DisposeHandler();
 	private final ObservableProperty<Calibrator> whenModified = new ObservableProperty<>();
@@ -140,7 +136,7 @@ public class Calibrator implements IDisposable {
 			Chunk closest;
 			Chunk prediction;
 			if (stronghold == null) {
-				ICalculatorResult result = calculator.triangulate(throwList.get(), new ObservableField<>(t.getPlayerPosition()), divineContext);
+				ICalculatorResult result = calculator.triangulate(throwList.get(), new ObservableField<>(t.getPlayerPosition()));
 				prediction = result.getBestPrediction().chunk;
 				if (1.0 - prediction.weight < 1e-8) {
 					stronghold = prediction;

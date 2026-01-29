@@ -38,7 +38,7 @@ public class ChunkPanel extends ThemedPanel implements IDisposable {
 	final ColoredLabel certainty;
 	final ThemedLabel distance;
 	final ThemedLabel nether;
-	final ColorMapLabel angle;
+	final ThemedLabel angle;
 	private final ILabel[] labels;
 
 	final StyleManager styleManager;
@@ -64,12 +64,12 @@ public class ChunkPanel extends ThemedPanel implements IDisposable {
 		certainty = new ColoredLabel(styleManager, true);
 		distance = new ThemedLabel(styleManager, true);
 		nether = new ThemedLabel(styleManager, true);
-		angle = new ColorMapLabel(styleManager, true, true);
+		angle = new ThemedLabel(styleManager, true);
 		labels = new ILabel[] { location, certainty, distance, nether, angle };
 		ColumnLayout layout = new ColumnLayout(0);
 		layout.setRelativeWidth(location, 2f);
 		layout.setRelativeWidth(nether, 1.8f);
-		layout.setRelativeWidth(angle, 2.5f);
+		layout.setRelativeWidth(angle, 1.5f);
 		setLayout(layout);
 		add(location);
 		add(certainty);
@@ -150,7 +150,6 @@ public class ChunkPanel extends ThemedPanel implements IDisposable {
 	public void updateColors() {
 		setBorder(new MatteBorder(0, 0, 1, 0, borderCol.color()));
 		super.updateColors();
-		angle.updateColor();
 		certainty.updateColors();
 		setPrediction(currentPrediction);
 	}
@@ -180,7 +179,6 @@ public class ChunkPanel extends ThemedPanel implements IDisposable {
 		distance.setText(chunkPrediction.formatDistanceInPlayersDimension());
 		nether.setText(getFormattedCoords(chunkPrediction.xInNetherForDisplay(), chunkPrediction.zInNetherForDisplay()));
 		angle.setText(chunkPrediction.formatTravelAngle(false));
-		angle.setColoredText(chunkPrediction.formatTravelAngleDiff(), chunkPrediction.getTravelAngleDiffColor());
 		lastColor = chunkPrediction.chunk.weight;
 	}
 

@@ -1,6 +1,5 @@
 package ninjabrainbot.model.datastate.statistics;
 
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.stronghold.Ring;
 import ninjabrainbot.model.datastate.stronghold.RingIterator;
 import ninjabrainbot.model.datastate.stronghold.StrongholdConstants;
@@ -13,8 +12,8 @@ import ninjabrainbot.util.Logger;
  */
 public class ApproximatedPrior extends Prior {
 
-	public ApproximatedPrior(int centerX, int centerZ, int radius, IDivineContext divineContext) {
-		super(centerX, centerZ, radius, divineContext);
+	public ApproximatedPrior(int centerX, int centerZ, int radius) {
+		super(centerX, centerZ, radius);
 	}
 
 	/**
@@ -23,7 +22,7 @@ public class ApproximatedPrior extends Prior {
 	public void evaluateError() {
 		Logger.log("Evaluating approximated prior.");
 		Logger.log("Constructing true prior...");
-		Prior prior = new Prior((x1 + x0) / 2, (z1 + z0) / 2, radius, divineContext);
+		Prior prior = new Prior((x1 + x0) / 2, (z1 + z0) / 2, radius);
 		Logger.log("Comparing approximation to true prior...");
 		double largestRelError = 0;
 		double largestError = 0;
@@ -74,25 +73,13 @@ public class ApproximatedPrior extends Prior {
 	@Override
 	protected double strongholdDensity(double cx, double cz, Ring ring) {
 		double d2 = cx * cx + cz * cz;
-		double relativeWeight = 1.0;
-		if (ring.ring == 0 && divineContext.hasDivine()) {
-			int m = StrongholdConstants.snappingRadius;
-			double w = 0;
-			for (int i = -m; i <= m; i++) {
-				for (int j = -m; j <= m; j++) {
-					w += divineContext.getDensityAtAngleBeforeSnapping(Coords.getPhi(cx + i, cz + j));
-				}
-			}
-			w /= (2 * m + 1) * (2 * m + 1);
-			relativeWeight *= w * 2.0 * Math.PI;
-		}
 		// Post snapping circle radiuses (dont have to be exact, tighter margins only
 		// affect performance, not the result)
 		double c0_ps = ring.innerRadius - 2 * StrongholdConstants.snappingRadius;
 		double c1_ps = ring.outerRadius + 2 * StrongholdConstants.snappingRadius;
 		if (d2 < c0_ps * c0_ps || d2 > c1_ps * c1_ps)
 			return 0;
-		return relativeWeight * ApproximatedDensity.density(cx, cz);
+		return ApproximatedDensity.density(cx, cz);
 	}
 
 	@Override

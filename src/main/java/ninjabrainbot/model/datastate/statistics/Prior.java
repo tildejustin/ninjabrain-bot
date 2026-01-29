@@ -3,12 +3,10 @@ package ninjabrainbot.model.datastate.statistics;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.stronghold.Chunk;
 import ninjabrainbot.model.datastate.stronghold.Ring;
 import ninjabrainbot.model.datastate.stronghold.RingIterator;
 import ninjabrainbot.model.datastate.stronghold.StrongholdConstants;
-import ninjabrainbot.util.Coords;
 import ninjabrainbot.util.Logger;
 
 public class Prior implements IPrior {
@@ -17,11 +15,9 @@ public class Prior implements IPrior {
 	int radius;
 	int x0, z0, x1, z1;
 	Chunk[] chunks;
-	final IDivineContext divineContext;
 
-	public Prior(int centerX, int centerZ, int radius, IDivineContext divineContext) {
+	public Prior(int centerX, int centerZ, int radius) {
 		long t0 = System.currentTimeMillis();
-		this.divineContext = divineContext;
 		setInitialSize(centerX, centerZ, radius);
 		chunks = new Chunk[size1d * size1d];
 		for (int i = x0; i <= x1; i++) {
@@ -149,8 +145,7 @@ public class Prior implements IPrior {
 	protected double strongholdDensity(double cx, double cz, Ring ring) {
 		double d2 = cx * cx + cz * cz;
 		if (d2 > ring.innerRadius * ring.innerRadius && d2 < ring.outerRadius * ring.outerRadius) {
-			double phi = Coords.getPhi(cx, cz);
-			double pdfPhi = ring.ring == 0 ? divineContext.getDensityAtAngleBeforeSnapping(phi) : (1.0 / (2.0 * Math.PI));
+			double pdfPhi = 1.0 / (2.0 * Math.PI);
 			double pdfR = ring.numStrongholds / ((ring.outerRadius - ring.innerRadius) * Math.sqrt(d2));
 			return pdfR * pdfPhi;
 		}

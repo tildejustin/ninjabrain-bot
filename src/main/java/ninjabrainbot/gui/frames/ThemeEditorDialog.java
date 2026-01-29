@@ -44,7 +44,6 @@ import ninjabrainbot.io.preferences.enums.MainViewType;
 import ninjabrainbot.io.preferences.enums.McVersion;
 import ninjabrainbot.model.datastate.IDataState;
 import ninjabrainbot.model.datastate.common.DetailedPlayerPosition;
-import ninjabrainbot.model.datastate.divine.Fossil;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrow;
 import ninjabrainbot.model.datastate.endereye.MCDimension;
 import ninjabrainbot.model.datastate.endereye.NormalEnderEyeThrow;
@@ -174,17 +173,16 @@ public class ThemeEditorDialog extends ThemedDialog {
 		IEnderEyeThrow t2 = new NormalEnderEyeThrow(new DetailedPlayerPosition(-3.75, 80, 2002.63, -184.67, -31.75, MCDimension.OVERWORLD), 0).withCorrection(-0.01, -1).withToggledAltStd();
 		eyeThrows.add(t1);
 		eyeThrows.add(t2);
-		Fossil f = new Fossil(3);
 
 		NinjabrainBotPreferences previewPreferences1 = new NinjabrainBotPreferences(new UnsavedPreferences());
 		previewPreferences1.view.set(MainViewType.BASIC);
-		IDataState dataState1 = new PreviewDataState(new PreviewCalculatorResult(McVersion.PRE_119), eyeThrows, f);
+		IDataState dataState1 = new PreviewDataState(new PreviewCalculatorResult(McVersion.PRE_119), eyeThrows);
 		ninBotPreviewBasic = new FramePreviewPanel(new NinjabrainBotFrame(previewStyleManager, previewPreferences1, new PreviewUpdateChecker(), dataState1, new PreviewButtonInputHandler(), new InformationMessageList()));
 
 		NinjabrainBotPreferences previewPreferences2 = new NinjabrainBotPreferences(new UnsavedPreferences());
 		previewPreferences2.view.set(MainViewType.DETAILED);
 		previewPreferences2.showAngleErrors.set(true);
-		IDataState dataState2 = new PreviewDataState(new PreviewCalculatorResult(McVersion.PRE_119), eyeThrows, null);
+		IDataState dataState2 = new PreviewDataState(new PreviewCalculatorResult(McVersion.PRE_119), eyeThrows);
 		dataState2.locked().set(true);
 		ninBotPreviewDetailed = new FramePreviewPanel(new NinjabrainBotFrame(previewStyleManager, previewPreferences2, new PreviewUpdateChecker(), dataState2, new PreviewButtonInputHandler(), new InformationMessageList()));
 

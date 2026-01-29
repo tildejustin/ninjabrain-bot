@@ -7,7 +7,6 @@ import java.util.Optional;
 
 import ninjabrainbot.event.IReadOnlyList;
 import ninjabrainbot.io.preferences.enums.McVersion;
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.endereye.IEnderEyeThrow;
 import ninjabrainbot.model.datastate.stronghold.Chunk;
 import ninjabrainbot.model.datastate.stronghold.Ring;
@@ -23,11 +22,11 @@ public class Posterior {
 	final IPrior prior;
 	final ArrayList<Chunk> chunks;
 
-	public Posterior(IReadOnlyList<IEnderEyeThrow> eyeThrows, IDivineContext divineContext, StandardDeviationSettings standardDeviationSettings, boolean useAdvStatistics, McVersion version) {
+	public Posterior(IReadOnlyList<IEnderEyeThrow> eyeThrows, StandardDeviationSettings standardDeviationSettings, boolean useAdvStatistics, McVersion version) {
 		this.standardDeviationSettings = standardDeviationSettings;
 		this.version = version;
 		double sigma0 = eyeThrows.get(0).getStandardDeviation(standardDeviationSettings);
-		prior = new RayApproximatedPrior(eyeThrows.get(0), Math.min(1.0, 30 * sigma0) / 180.0 * Math.PI, divineContext, version);
+		prior = new RayApproximatedPrior(eyeThrows.get(0), Math.min(1.0, 30 * sigma0) / 180.0 * Math.PI, version);
 		chunks = new ArrayList<Chunk>();
 		double px = eyeThrows.get(0).xInOverworld();
 		double pz = eyeThrows.get(0).zInOverworld();

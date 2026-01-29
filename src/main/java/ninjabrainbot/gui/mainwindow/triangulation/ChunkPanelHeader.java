@@ -44,7 +44,7 @@ public class ChunkPanelHeader extends ThemedPanel implements IDisposable {
 		ColumnLayout layout = new ColumnLayout(0);
 		layout.setRelativeWidth(location, 2f);
 		layout.setRelativeWidth(nether, 1.8f);
-		layout.setRelativeWidth(angle, 2.5f);
+		layout.setRelativeWidth(angle, 1.5f);
 		setLayout(layout);
 		add(location);
 		add(certainty);

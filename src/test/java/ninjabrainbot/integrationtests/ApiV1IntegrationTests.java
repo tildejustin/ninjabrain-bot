@@ -93,131 +93,6 @@ public class ApiV1IntegrationTests {
 	}
 
 	@Test
-	void allAdvancements() throws IOException {
-		// Arrange
-		TestHttpExchange exchange = new TestHttpExchange("/api/v1/all-advancements");
-		ExecutorService executorService = Executors.newSingleThreadExecutor();
-		IntegrationTestBuilder builder = new IntegrationTestBuilder().withAllAdvancementsSettings();
-		ApiV1HttpHandler apiV1HttpHandler = new ApiV1HttpHandler(builder.dataState, builder.domainModel, builder.createInformationMessageList(), executorService);
-
-		builder.setClipboard("/execute in minecraft:overworld run tp @s 1477.68 70.00 -211.29 -103.76 -31.31");
-		builder.enterNewWorld();
-		builder.enterEnd();
-		builder.setClipboard("/execute in minecraft:overworld run tp @s -214.50 71.00 185.50 0.00 0.00");
-		builder.setClipboard("/execute in minecraft:overworld run tp @s 3357.69 55.29 3693.87 -48.99 50.06");
-
-		// Act
-		apiV1HttpHandler.handle(exchange);
-
-		// Assert
-		Assertions.assertEquals(HttpURLConnection.HTTP_OK, exchange.getResponseCode());
-
-		System.out.println(exchange.getResponseBodyAsString());
-		String expectedResult =
-				("{\n" +
-				 "   \"generalLocation\":{\n" +
-				 "      \n" +
-				 "   },\n" +
-				 "   \"spawn\":{\n" +
-				 "      \"overworldDistance\":5007,\n" +
-				 "      \"xInOverworld\":-215,\n" +
-				 "      \"zInOverworld\":185,\n" +
-				 "      \"travelAngle\":134.48365647425098\n" +
-				 "   },\n" +
-				 "   \"cityQuery\":{\n" +
-				 "      \n" +
-				 "   },\n" +
-				 "   \"monument\":{\n" +
-				 "      \"overworldDistance\":1,\n" +
-				 "      \"xInOverworld\":3357,\n" +
-				 "      \"zInOverworld\":3693,\n" +
-				 "      \"travelAngle\":141.5819446551723\n" +
-				 "   },\n" +
-				 "   \"shulkerTransport\":{\n" +
-				 "      \n" +
-				 "   },\n" +
-				 "   \"stronghold\":{\n" +
-				 "      \"overworldDistance\":4247,\n" +
-				 "      \"xInOverworld\":2212,\n" +
-				 "      \"zInOverworld\":-396,\n" +
-				 "      \"travelAngle\":164.35091545590393\n" +
-				 "   },\n" +
-				 "   \"deepDark\":{\n" +
-				 "      \n" +
-				 "   },\n" +
-				 "   \"isAllAdvancementsModeEnabled\":true,\n" +
-				 "   \"outpost\":{\n" +
-				 "      \n" +
-				 "   }\n" +
-				 "}").replaceAll("\\s+", "");
-		Assertions.assertEquals(expectedResult, exchange.getResponseBodyAsString());
-	}
-
-	@Test
-	void blind() throws IOException {
-		// Arrange
-		TestHttpExchange exchange = new TestHttpExchange("/api/v1/blind");
-		ExecutorService executorService = Executors.newSingleThreadExecutor();
-		IntegrationTestBuilder builder = new IntegrationTestBuilder();
-		ApiV1HttpHandler apiV1HttpHandler = new ApiV1HttpHandler(builder.dataState, builder.domainModel, builder.createInformationMessageList(), executorService);
-
-		builder.setClipboard("/execute in minecraft:the_nether run tp @s -217.82 85.00 6.88 -133.68 81.14");
-
-		// Act
-		apiV1HttpHandler.handle(exchange);
-
-		// Assert
-		Assertions.assertEquals(HttpURLConnection.HTTP_OK, exchange.getResponseCode());
-
-//		System.out.println(exchange.getResponseBodyAsString());
-		String expectedResult =
-				("{" +
-				 "    \"isBlindModeEnabled\": true," +
-				 "    \"hasDivine\": false," +
-				 "    \"blindResult\": {" +
-				 "        \"evaluation\": \"HIGHROLL_GOOD\"," +
-				 "        \"xInNether\": -217.82," +
-				 "        \"improveDistance\": 8.071372233935255," +
-				 "        \"zInNether\": 6.88," +
-				 "        \"averageDistance\": 1086.9952915836398," +
-				 "        \"improveDirection\": 1.5392211114431098," +
-				 "        \"highrollProbability\": 0.10072320582001268," +
-				 "        \"highrollThreshold\": 400" +
-				 "    }" +
-				 "}").replaceAll("\\s+", "");
-		Assertions.assertEquals(expectedResult, exchange.getResponseBodyAsString());
-	}
-
-	@Test
-	void divine() throws IOException {
-		// Arrange
-		TestHttpExchange exchange = new TestHttpExchange("/api/v1/divine");
-		ExecutorService executorService = Executors.newSingleThreadExecutor();
-		IntegrationTestBuilder builder = new IntegrationTestBuilder();
-		ApiV1HttpHandler apiV1HttpHandler = new ApiV1HttpHandler(builder.dataState, builder.domainModel, builder.createInformationMessageList(), executorService);
-
-		builder.setClipboard("/setblock 5 73 0 minecraft:bone_block[axis=y]");
-
-		// Act
-		apiV1HttpHandler.handle(exchange);
-
-		// Assert
-		Assertions.assertEquals(HttpURLConnection.HTTP_OK, exchange.getResponseCode());
-
-//		System.out.println(exchange.getResponseBodyAsString());
-		String expectedResult =
-				("{" +
-				 "    \"isDivineModeEnabled\": true," +
-				 "    \"divineResult\": {" +
-				 "        \"formattedSafeCoords\": \"(-142, 213), (-113, -230), (255, 17)\"," +
-				 "        \"formattedHighrollCoords\": \"(-106, 158), (-84, -170), (190, 12)\"," +
-				 "        \"fossilXCoordinate\": 5" +
-				 "    }" +
-				 "}").replaceAll("\\s+", "");
-		Assertions.assertEquals(expectedResult, exchange.getResponseBodyAsString().replaceAll("\\s+", ""));
-	}
-
-	@Test
 	void boat() throws IOException {
 		// Arrange
 		TestHttpExchange exchange = new TestHttpExchange("/api/v1/boat");
@@ -272,11 +147,6 @@ public class ApiV1IntegrationTests {
 				 "         \"severity\":\"WARNING\",\n" +
 				 "         \"type\":\"MC_VERSION\",\n" +
 				 "         \"message\":\"Detected wrong Minecraft version, make sure the correct version is chosen in the settings.\"\n" +
-				 "      },\n" +
-				 "      {\n" +
-				 "         \"severity\":\"WARNING\",\n" +
-				 "         \"type\":\"PORTAL_LINKING\",\n" +
-				 "         \"message\":\"You might not be able to nether travel into the stronghold due to portal linking.\"\n" +
 				 "      },\n" +
 				 "      {\n" +
 				 "         \"severity\":\"WARNING\",\n" +
@@ -427,11 +297,6 @@ public class ApiV1IntegrationTests {
 				 "         \"severity\":\"WARNING\",\n" +
 				 "         \"type\":\"MISMEASURE\",\n" +
 				 "         \"message\":\"Detected unusually large errors, you probably mismeasured or your standard deviation is too low.\"\n" +
-				 "      },\n" +
-				 "      {\n" +
-				 "         \"severity\":\"WARNING\",\n" +
-				 "         \"type\":\"PORTAL_LINKING\",\n" +
-				 "         \"message\":\"You might not be able to nether travel into the stronghold due to portal linking.\"\n" +
 				 "      },\n" +
 				 "      {\n" +
 				 "         \"severity\":\"INFO\",\n" +

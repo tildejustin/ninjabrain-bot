@@ -22,17 +22,7 @@ public class FakeButtonHandler implements IButtonInputHandler {
 	}
 
 	@Override
-	public void onRemoveFossilButtonPressed() {
-
-	}
-
-	@Override
 	public void onRemoveThrowButtonPressed(IEnderEyeThrow throwToRemove) {
-
-	}
-
-	@Override
-	public void onRemoveAllAdvancementsStructureButtonPressed(StructureInformation structureInformation) {
 
 	}
 }

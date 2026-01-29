@@ -4,11 +4,8 @@ import java.util.ArrayList;
 
 import ninjabrainbot.io.preferences.enums.McVersion;
 import ninjabrainbot.model.datastate.common.IOverworldRay;
-import ninjabrainbot.model.datastate.divine.IDivineContext;
 import ninjabrainbot.model.datastate.stronghold.Chunk;
-import ninjabrainbot.model.datastate.stronghold.Ring;
 import ninjabrainbot.model.datastate.stronghold.StrongholdConstants;
-import ninjabrainbot.util.Coords;
 import ninjabrainbot.util.Logger;
 
 /**
@@ -17,15 +14,13 @@ import ninjabrainbot.util.Logger;
 public class RayApproximatedPrior implements IPrior {
 
 	ArrayList<Chunk> chunks;
-	final IDivineContext divineContext;
 
-	public RayApproximatedPrior(IOverworldRay r, IDivineContext divineContext, McVersion version) {
-		this(r, 1.0 / 180.0 * Math.PI, divineContext, version); // 1 degree tolerance
+	public RayApproximatedPrior(IOverworldRay r, McVersion version) {
+		this(r, 1.0 / 180.0 * Math.PI, version); // 1 degree tolerance
 	}
 
-	public RayApproximatedPrior(IOverworldRay r, double tolerance, IDivineContext divineContext, McVersion version) {
+	public RayApproximatedPrior(IOverworldRay r, double tolerance, McVersion version) {
 		long t0 = System.currentTimeMillis();
-		this.divineContext = divineContext;
 		construct(r, tolerance, version);
 		Logger.log("Time to construct prior: " + (System.currentTimeMillis() - t0) / 1000f + " seconds.");
 	}
@@ -89,21 +84,7 @@ public class RayApproximatedPrior implements IPrior {
 	}
 
 	protected double strongholdDensity(double cx, double cz) {
-		double relativeWeight = 1.0;
-		double d2 = cx * cx + cz * cz;
-		double chunkR = Math.sqrt(d2);
-		if (chunkR <= Ring.get(0).outerRadiusPostSnapping && divineContext.hasDivine()) {
-			int m = StrongholdConstants.snappingRadius;
-			double w = 0;
-			for (int i = -m; i <= m; i++) {
-				for (int j = -m; j <= m; j++) {
-					w += divineContext.getDensityAtAngleBeforeSnapping(Coords.getPhi(cx + i, cz + j));
-				}
-			}
-			w /= (2 * m + 1) * (2 * m + 1);
-			relativeWeight *= w * 2.0 * Math.PI;
-		}
-		return relativeWeight * ApproximatedDensity.density(cx, cz);
+		return ApproximatedDensity.density(cx, cz);
 	}
 
 	/**

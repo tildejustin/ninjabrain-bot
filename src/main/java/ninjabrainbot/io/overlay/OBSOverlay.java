@@ -67,7 +67,6 @@ public class OBSOverlay implements IDisposable {
 		disposeHandler.add(preferences.informationCombinedCertaintyEnabled.whenModified().subscribeEDT(this::markShouldUpdate));
 		disposeHandler.add(preferences.informationDirectionHelpEnabled.whenModified().subscribeEDT(this::markShouldUpdate));
 		disposeHandler.add(preferences.informationMismeasureEnabled.whenModified().subscribeEDT(this::markShouldUpdate));
-		disposeHandler.add(preferences.informationPortalLinkingEnabled.whenModified().subscribeEDT(this::markShouldUpdate));
 		disposeHandler.add(preferences.view.whenModified().subscribeEDT(this::markShouldUpdate));
 		disposeHandler.add(preferences.theme.whenModified().subscribeEDT(this::markShouldUpdate));
 		disposeHandler.add(preferences.size.whenModified().subscribeEDT(this::markShouldUpdate));

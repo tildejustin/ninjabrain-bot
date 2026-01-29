@@ -6,9 +6,8 @@ import ninjabrainbot.model.datastate.common.IDetailedPlayerPosition;
 import ninjabrainbot.model.datastate.common.ILimitedPlayerPosition;
 import ninjabrainbot.model.datastate.common.IPlayerPositionInputSource;
 import ninjabrainbot.model.datastate.endereye.F3IData;
-import ninjabrainbot.model.input.IF3ILocationInputSource;
 
-public class FakeCoordinateInputSource implements IPlayerPositionInputSource, IF3ILocationInputSource {
+public class FakeCoordinateInputSource implements IPlayerPositionInputSource {
 
 	public final ObservableProperty<IDetailedPlayerPosition> whenNewDetailedPlayerPositionInputted;
 	public final ObservableProperty<ILimitedPlayerPosition> whenNewLimitedPlayerPositionInputted;
@@ -26,9 +25,5 @@ public class FakeCoordinateInputSource implements IPlayerPositionInputSource, IF
 
 	public ISubscribable<ILimitedPlayerPosition> whenNewLimitedPlayerPositionInputted() {
 		return whenNewLimitedPlayerPositionInputted;
-	}
-
-	public ISubscribable<F3IData> whenNewF3ILocationInputted() {
-		return whenNewF3IInputted;
 	}
 }

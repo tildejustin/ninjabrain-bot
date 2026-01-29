@@ -5,7 +5,6 @@ import java.util.Map;
 
 import ninjabrainbot.io.preferences.enums.McVersion;
 import ninjabrainbot.model.datastate.common.DetachedDomainModel;
-import ninjabrainbot.model.datastate.divine.DivineContext;
 import ninjabrainbot.model.datastate.statistics.ApproximatedPrior;
 import ninjabrainbot.model.datastate.statistics.IPrior;
 import ninjabrainbot.model.datastate.statistics.Prior;
@@ -22,14 +21,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class RayApproximatedPriorTests {
 
 	static IPrior truePrior;
-	static DivineContext divineContext;
 
 	@BeforeAll
 	static void calculateTruePrior() {
-		divineContext = new DivineContext(new DetachedDomainModel());
 		Ring ring = Ring.get(1);
 		int radius = (int) Math.ceil(ring.outerRadiusPostSnapping);
-		truePrior = new Prior(0, 0, radius, divineContext);
+		truePrior = new Prior(0, 0, radius);
 	}
 
 	@ParameterizedTest
@@ -40,8 +37,8 @@ class RayApproximatedPriorTests {
 		double ringArea = Math.PI * (ring.outerRadiusPostSnapping * ring.outerRadiusPostSnapping - ring.innerRadiusPostSnapping * ring.innerRadiusPostSnapping);
 		double averageWeightInRing = ring.numStrongholds / ringArea;
 
-		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, divineContext, McVersion.PRE_119);
-		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius, divineContext);
+		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, McVersion.PRE_119);
+		IPrior approximatedPrior = new ApproximatedPrior(0, 0, radius);
 
 		Map<Chunk, Chunk> expectedChunks = new HashMap<>();
 		for (Chunk chunk : approximatedPrior.getChunks()) {
@@ -120,7 +117,7 @@ class RayApproximatedPriorTests {
 		double ringArea = Math.PI * (ring.outerRadiusPostSnapping * ring.outerRadiusPostSnapping - ring.innerRadiusPostSnapping * ring.innerRadiusPostSnapping);
 		double averageWeightInRing = ring.numStrongholds / ringArea;
 
-		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, divineContext, McVersion.PRE_119);
+		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, McVersion.PRE_119);
 
 		Map<Chunk, Chunk> expectedChunks = new HashMap<>();
 		for (Chunk chunk : truePrior.getChunks()) {
@@ -157,7 +154,7 @@ class RayApproximatedPriorTests {
 		double ringArea = Math.PI * (ring.outerRadiusPostSnapping * ring.outerRadiusPostSnapping - ring.innerRadiusPostSnapping * ring.innerRadiusPostSnapping);
 		double averageWeightInRing = ring.numStrongholds / ringArea;
 
-		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, divineContext, McVersion.PRE_119);
+		IPrior rayApproximatedPrior = new RayApproximatedPrior(TestUtils.createRay(x, z, angle), 10 * Math.PI / 180, McVersion.PRE_119);
 
 		Map<Chunk, Chunk> expectedChunks = new HashMap<>();
 		for (Chunk chunk : truePrior.getChunks()) {

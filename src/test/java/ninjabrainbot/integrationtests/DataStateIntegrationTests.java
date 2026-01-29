@@ -7,7 +7,6 @@ import java.util.List;
 import ninjabrainbot.model.datastate.calculator.ICalculatorResult;
 import ninjabrainbot.model.datastate.common.DetailedPlayerPosition;
 import ninjabrainbot.model.datastate.common.ResultType;
-import ninjabrainbot.model.datastate.endereye.F3IData;
 import ninjabrainbot.model.datastate.endereye.MCDimension;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -17,9 +16,8 @@ public class DataStateIntegrationTests {
 	@Test
 	void dataComponentsOnlySendsOneEventOnReset() {
 		// Arrange
-		IntegrationTestBuilder testBuilder = new IntegrationTestBuilder().withProSettings().withAllAdvancementsSettings();
+		IntegrationTestBuilder testBuilder = new IntegrationTestBuilder().withProSettings();
 
-		testBuilder.inputF3I(new F3IData(4, 0, 0));
 		testBuilder.inputDetailedPlayerPosition(new DetailedPlayerPosition(0, 80, 0, 12, -31, MCDimension.OVERWORLD));
 		testBuilder.inputDetailedPlayerPosition(new DetailedPlayerPosition(0, 80, 1000, 12, -31, MCDimension.NETHER));
 
