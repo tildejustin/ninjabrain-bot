@@ -38,6 +38,7 @@ public abstract class ThemedFrame extends JFrame implements IDisposable {
 		setUndecorated(true); // Remove borders
 		setAlwaysOnTop(preferences.alwaysOnTop.get()); // Always focused
 		setLayout(new BoxLayout(getContentPane(), BoxLayout.Y_AXIS));
+		setResizable(false); // float on some tiling wms
 		titlebarPanel = new TitleBarPanel(styleManager, this);
 		add(titlebarPanel);
 		titletextLabel = new ThemedLabel(styleManager, title, true) {
