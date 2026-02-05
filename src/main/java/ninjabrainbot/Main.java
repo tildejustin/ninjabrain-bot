@@ -30,6 +30,7 @@ public class Main {
 
 	private static void start() {
 		boolean isSplashScreenDisabled = Optional.ofNullable(System.getenv("XDG_SESSION_TYPE")).isPresent(); // Splash screen does not work for linux (wayland) so we turn it off
+		System.setProperty("awt.useSystemAAFontSettings", "on"); // smooth font for linux
 		Progress.init(new Splash(isSplashScreenDisabled));
 		Progress.setTask("Loading language", 0.02f);
 		Profiler.start("Initialize language");
